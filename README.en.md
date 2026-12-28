@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="#why-use-it">Why use it</a> ·
+  <a href="#team-protocol">Team protocol</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#three-steps-to-start">Three steps to start</a> ·
   <a href="#this-or-the-official-version">This or the official version</a> ·
@@ -79,10 +80,29 @@ There is more:
 - **Preview, diagnostics and rollback are built in.** `apply --dry-run` checks tokens and permissions first, `doctor` checks the proxy, routing and model endpoint, and the guide has rollback steps for when something goes wrong.
 - **Used on Windows every day.** The author's own team runs on Windows daily, which is where the fixes above come from.
 
+## Team protocol
+
+**Talk it through, then build, then have someone else check.**
+
+Official bothouse already makes sure that the author of a piece of work is not the one who accepts it. This repository adds a step in front: **for anything medium-sized or larger, two AIs settle the plan before work starts**. Assignment, acceptance and rework each have their own rules as well. It is the protocol the author wrote for their own team, tidied into a document you can copy.
+
+There are three roles. The lead coordinates and closes out, the builder does the hands-on work, and the advisor plans with the lead and checks the result.
+
+| Stage | Rule |
+| --- | --- |
+| Lanes | Small jobs take the fast lane and are assigned directly. Larger tasks, troubleshooting and design choices take the standard lane and start with a discussion |
+| Joint planning | The advisor independently proposes an approach, alternatives and blind spots. The lead answers each point with "adopt / trim / reject + reason" and may not accept the lot unexamined |
+| Final plan | After 3 rounds without agreement, the lead decides reversible details and records them in `plan.md`. Questions of direction go to you |
+| Assignment | A six-part work order with your constraints quoted word for word. The builder restates each one before starting |
+| Acceptance | The advisor checks independently, changes nothing, brings evidence from real runs, and concludes only with "pass" or "sent back" |
+| Circuit breaker | Two send-backs in a row on the same job pause it and hand the decision to you. No endless rework |
+
+The full protocol, with rules ready to paste, is in the [team protocol document](docs/discord-ai-team/team-protocol.en.md). It is a written agreement placed in the bots' rule files and followed by the AIs themselves. Handing back, approving, sending back and pausing use commands that ship with bothouse.
+
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     you(["You"]) -- "mention a member with a task" --> dc["Discord server"]
     dc <-->|"messages, progress cards, results"| bh["bothouse on your computer"]
     bh --> cc["Claude Code"]
@@ -180,6 +200,7 @@ Official bothouse has the most features and moves fastest, and it is the foundat
 | --- | --- | --- |
 | Scope | Many platforms and features: built-in channel page, Discord, Feishu, QQ, DSH | Small and focused: Discord on a single machine |
 | Connecting Discord | Give a local AI assistant one sentence and it follows the guide step by step | One `team.toml` and three commands, with a preview and diagnostics |
+| Team rules | Built-in team rules: large jobs go to a workspace, and the author of a piece of work does not accept it | Adds a [team protocol](#team-protocol) on top: two AIs settle the plan before work starts, six-part work orders, two acceptance levels, a circuit breaker after 2 send-backs |
 | Progress card | With recent Claude Code versions, a running command may show as waiting for the model | Shows that the command is still running |
 | Windows hooks | On Windows, child scripts may fail on the system default encoding when the text is not plain ASCII | Always started in UTF-8 mode |
 | Codex sub-agents | With recent Codex versions, sub-agents still running at the end of a turn are shut down with it | The process is kept, and the session is woken to collect their results |
@@ -187,7 +208,7 @@ Official bothouse has the most features and moves fastest, and it is the foundat
 | Updates | Fast | Personal upkeep, as needed |
 
 - **Choose the official version** if you want Feishu, QQ or the built-in channel page, a graphical wizard and installers, or new features as soon as they ship.
-- **Choose this one** if you only use Discord on one computer, want the team set up from a single file, or have run into the three problems above.
+- **Choose this one** if you only use Discord on one computer, want the team set up from a single file, want a ready-made protocol for planning before building, or have run into the three problems above.
 
 ## Coming next
 
