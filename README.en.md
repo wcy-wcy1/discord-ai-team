@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/assets/discord-ai-team/hero-en.svg" width="100%" alt="discord-ai-team: one computer, one Discord server, an AI team on call">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/discord-ai-team/hero-en-dark.svg">
+    <img src="docs/assets/discord-ai-team/hero-en-light.svg" width="100%" alt="discord-ai-team: One computer, one Discord server, an AI team on call. The picture shows the chibi avatars of three roles: Ju (Claude Code), Dragon Girl (Codex) and Rainbow Cat (Gemini).">
+  </picture>
 </p>
 
 <p align="center">
@@ -15,60 +18,78 @@
 </p>
 
 <p align="center">
+  <a href="#the-trio">The trio</a> ·
   <a href="#why-use-it">Why use it</a> ·
-  <a href="#team-protocol">Team protocol</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#three-steps-to-start">Three steps to start</a> ·
-  <a href="#this-or-the-official-version">This or the official version</a> ·
+  <a href="#what-this-build-changes">What it changes</a> ·
   <a href="#coming-next">Coming next</a>
 </p>
 
 <p align="center">
-  <b>Mention a bot in your channel, and the AI starts working on your computer.</b>
+  <b>Three AIs, one team that checks itself. Mention them in your channel and they start working on your computer.</b>
 </p>
 
-Claude Code, Codex and Gemini CLI each run as their own Discord bot in the same server. Give one of them a task in a sentence, and it reads logs, edits code and runs tests on your own computer, then posts the result back in the channel. No web lobby, no tunnelling, no second machine.
+Turn Claude Code, Codex and Gemini CLI into three teammates living in one Discord server. Give one of them a task in a sentence, and it reads logs, edits code and runs tests on your own computer, then posts the result back in the channel. The signature is [the trio](#the-trio): a lead, a builder and an advisor that settle the plan first, then build, then have someone else check. No web lobby, no tunnelling, no second machine: one person, a whole AI dev team.
 
 > This is an unofficial personal build maintained by [wcy-wcy1](https://github.com/wcy-wcy1), refined on top of the open-source project [bothouse](https://github.com/zuiho-kai/bothouse). For the official version, go to [zuiho-kai/bothouse](https://github.com/zuiho-kai/bothouse).
 >
 > The code in use is on the [`v5-pure-discord-v0.1.111`](https://github.com/wcy-wcy1/discord-ai-team/tree/v5-pure-discord-v0.1.111) branch. `main` is an early archive.
 
+## The trio
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/discord-ai-team/trio-en-dark.svg">
+    <img src="docs/assets/discord-ai-team/trio-en-light.svg" width="100%" alt="The trio: how three AIs work together: Three roles sit at the corners of a triangle: Ju (lead, Claude Code) coordinates, splits the work, assigns it and wraps it up; Rainbow Cat (advisor, Gemini) plans with the lead before work starts and checks the result afterwards; Dragon Girl (builder, Codex) writes code and scripts and runs builds and tests. The three sides: 1 lead and advisor plan together first, the advisor proposes and the lead answers point by point; 2 the lead hands the builder a six-part work order with your limits quoted word for word; 3 the advisor, not the builder, checks the result, changing nothing and bringing evidence, and a send-back means rework. You are in the middle: you give the lead the task and get the result from the lead. After 3 rounds stuck on a question of direction, or 2 send-backs in a row, they stop and ask you.">
+  </picture>
+</p>
+
+**An AI that plans the work, does the work and then declares it done is where things most often go wrong.** The signature of discord-ai-team is three AIs that keep each other in check: the lead thinks before assigning, the builder builds, and the advisor is there to find what is wrong. Nobody works alone, and nobody grades their own work.
+
+- **① Plan together first.** For anything medium-sized or larger, the lead takes its thinking to the advisor before work starts. The advisor independently brings its own approach, alternatives and blind spots, and the lead answers each point with "adopt / trim / reject + reason". Accepting the lot unexamined is not allowed.
+- **② Then hand out the work.** A six-part work order carries your constraints word for word. The builder restates each one before starting, and self-checks before handing back.
+- **③ Someone else checks.** The author of a piece of work does not accept it. The advisor checks and changes nothing, brings evidence from real runs, and concludes only with "pass" or "sent back". A send-back means rework and another check.
+
+You hand over the job and collect the result. After 3 rounds stuck on a question of direction, or 2 send-backs in a row on the same job, they stop and ask you: no endless debate, no endless rework. Not everything takes the full route either. Small changes go down the fast lane, straight to the builder.
+
+Here is one job from start to finish:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/discord-ai-team/flow-en-dark.svg">
+    <img src="docs/assets/discord-ai-team/flow-en-light.svg" width="100%" alt="Team protocol: plan first, build, someone else checks: Five steps: 1 the lead picks a lane, small jobs are assigned at once and bigger ones are planned first; 2 lead and advisor talk the plan through before work starts and write it to plan.md; 3 the builder restates your limits, builds, and self-checks before handing back; 4 the advisor checks independently, changes nothing, and either passes it or sends it back; 5 the lead wraps up and reports to you. A send-back means rework and a re-check; two in a row pause the job for you. The avatars are the three roles in the author's team: Ju (lead, Claude Code), Dragon Girl (builder, Codex) and Rainbow Cat (advisor, Gemini).">
+  </picture>
+</p>
+
+<details>
+<summary><b>In words: the rule at each stage</b></summary>
+
+| Stage | Rule |
+| --- | --- |
+| Lanes | Small jobs take the fast lane and are assigned directly. Larger tasks, troubleshooting and design choices take the standard lane and start with a discussion |
+| Joint planning | The advisor independently proposes an approach, alternatives and blind spots. The lead answers each point with "adopt / trim / reject + reason" and may not accept the lot unexamined |
+| Final plan | After 3 rounds without agreement, the lead decides reversible details and records them in `plan.md`. Questions of direction go to you |
+| Assignment | A six-part work order with your constraints quoted word for word. The builder restates each one before starting |
+| Acceptance | The advisor checks independently, changes nothing, brings evidence from real runs, and concludes only with "pass" or "sent back" |
+| Circuit breaker | Two send-backs in a row on the same job pause it and hand the decision to you. No endless rework |
+
+</details>
+
+All of this stands on bothouse. The rule that the author of a piece of work does not accept it, and the commands for handing back, approving, sending back and pausing, ship with bothouse. What this repository adds sits at both ends: two AIs settle the plan before work starts, and assignment, acceptance and rework each have their own rules afterwards. It is a written agreement placed in the bots' rule files and followed by the AIs themselves, not a switch in the program.
+
+The full protocol, with rules ready to paste, is in the [team protocol document](docs/discord-ai-team/team-protocol.en.md). It is what the author wrote for their own team, and you can copy and adapt it.
+
 ## Why use it
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/discord-ai-team/why-en-dark.svg">
+    <img src="docs/assets/discord-ai-team/why-en-light.svg" width="100%" alt="Why use discord-ai-team: Four reasons: one team.toml manifest and three commands set up the team; one computer is the whole setup and scheduling stays local; three everyday problems are fixed on top of bothouse v0.1.111 (build from source); no lock-in, the command and config are unchanged.">
+  </picture>
+</p>
 
-**One manifest, three commands**
-
-The whole team lives in one `team.toml`: who is who, which AI each one runs, which persona it has. Preview, apply, and the team is in place. On a new computer or a fresh install, bring the manifest and run it again.
-
-</td>
-<td width="50%" valign="top">
-
-**One computer is the whole setup**
-
-Discord is the front door, and the work happens on your own computer. Scheduling stays on that machine with no extra relay server, and it uses the AI subscriptions you already pay for at no added cost.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**The potholes are already filled**
-
-Three problems in official v0.1.111 that get in the way of daily use are fixed here. The progress card no longer reports a running command as waiting for the model, Windows hooks no longer trip over text encoding, and work handed to Codex sub-agents is no longer lost halfway.
-
-</td>
-<td width="50%" valign="top">
-
-**No lock-in**
-
-The command is still `bothouse`. The configuration, the data directory and the file formats are unchanged, and the official documentation still applies. You can go back to the official version or follow its updates at any time.
-
-</td>
-</tr>
-</table>
+The four points in words: one `team.toml` and three commands set up the whole team; scheduling stays on your machine with no extra relay server; three everyday problems are fixed on top of bothouse v0.1.111 (you need to [build from source](#building-from-source) to get them); and the command, configuration and data directory are unchanged, so you can go back to the original at any time.
 
 There is more:
 
@@ -80,35 +101,14 @@ There is more:
 - **Preview, diagnostics and rollback are built in.** `apply --dry-run` checks tokens and permissions first, `doctor` checks the proxy, routing and model endpoint, and the guide has rollback steps for when something goes wrong.
 - **Used on Windows every day.** The author's own team runs on Windows daily, which is where the fixes above come from.
 
-## Team protocol
-
-**Talk it through, then build, then have someone else check.**
-
-Official bothouse already makes sure that the author of a piece of work is not the one who accepts it. This repository adds a step in front: **for anything medium-sized or larger, two AIs settle the plan before work starts**. Assignment, acceptance and rework each have their own rules as well. It is the protocol the author wrote for their own team, tidied into a document you can copy.
-
-There are three roles. The lead coordinates and closes out, the builder does the hands-on work, and the advisor plans with the lead and checks the result.
-
-| Stage | Rule |
-| --- | --- |
-| Lanes | Small jobs take the fast lane and are assigned directly. Larger tasks, troubleshooting and design choices take the standard lane and start with a discussion |
-| Joint planning | The advisor independently proposes an approach, alternatives and blind spots. The lead answers each point with "adopt / trim / reject + reason" and may not accept the lot unexamined |
-| Final plan | After 3 rounds without agreement, the lead decides reversible details and records them in `plan.md`. Questions of direction go to you |
-| Assignment | A six-part work order with your constraints quoted word for word. The builder restates each one before starting |
-| Acceptance | The advisor checks independently, changes nothing, brings evidence from real runs, and concludes only with "pass" or "sent back" |
-| Circuit breaker | Two send-backs in a row on the same job pause it and hand the decision to you. No endless rework |
-
-The full protocol, with rules ready to paste, is in the [team protocol document](docs/discord-ai-team/team-protocol.en.md). It is a written agreement placed in the bots' rule files and followed by the AIs themselves. Handing back, approving, sending back and pausing use commands that ship with bothouse.
-
 ## How it works
 
-```mermaid
-flowchart TD
-    you(["You"]) -- "mention a member with a task" --> dc["Discord server"]
-    dc <-->|"messages, progress cards, results"| bh["bothouse on your computer"]
-    bh --> cc["Claude Code"]
-    bh --> cx["Codex"]
-    bh --> gm["Gemini CLI"]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/discord-ai-team/how-en-dark.svg">
+    <img src="docs/assets/discord-ai-team/how-en-light.svg" width="100%" alt="How discord-ai-team works: Four steps: 1 you @mention an AI in a channel with one sentence; 2 the message reaches bothouse on your computer, with no extra relay server; 3 the matching command-line tool (Claude Code, Codex or Gemini CLI) reads logs, edits code and runs tests on that machine; 4 progress shows as a card and the result is posted back. A message sent mid-task is not lost.">
+  </picture>
+</p>
 
 1. Each AI is its own Discord bot, with its own name, avatar and persona.
 2. You mention it in a channel. The message reaches bothouse on your computer, which hands it to the matching command-line tool.
@@ -192,23 +192,20 @@ The invite, sign-in and start steps are the same as on Windows.
 
 The [kit guide](https://github.com/wcy-wcy1/discord-ai-team/blob/v5-pure-discord-v0.1.111/deploy/pure-discord/README.md) (in Chinese) has the full steps, including smart mode, diagnostics and rollback.
 
-## This or the official version
+## What this build changes
 
-Official bothouse has the most features and moves fastest, and it is the foundation of this repository. discord-ai-team takes one way of using it and goes deep: **a Discord team on one computer**.
+It starts from bothouse v0.1.111 and works on one setup only, a Discord team on a single computer:
 
-| | Official bothouse (v0.1.111) | discord-ai-team |
-| --- | --- | --- |
-| Scope | Many platforms and features: built-in channel page, Discord, Feishu, QQ, DSH | Small and focused: Discord on a single machine |
-| Connecting Discord | Give a local AI assistant one sentence and it follows the guide step by step | One `team.toml` and three commands, with a preview and diagnostics |
-| Team rules | Built-in team rules: large jobs go to a workspace, and the author of a piece of work does not accept it | Adds a [team protocol](#team-protocol) on top: two AIs settle the plan before work starts, six-part work orders, two acceptance levels, a circuit breaker after 2 send-backs |
-| Progress card | With recent Claude Code versions, a running command may show as waiting for the model | Shows that the command is still running |
-| Windows hooks | On Windows, child scripts may fail on the system default encoding when the text is not plain ASCII | Always started in UTF-8 mode |
-| Codex sub-agents | With recent Codex versions, sub-agents still running at the end of a turn are shut down with it | The process is kept, and the session is woken to collect their results |
-| Installers | Yes, released regularly | None. The kit installs the official release, and the three fixes need a [build from source](#building-from-source) |
-| Updates | Fast | Personal upkeep, as needed |
-
-- **Choose the official version** if you want Feishu, QQ or the built-in channel page, a graphical wizard and installers, or new features as soon as they ship.
-- **Choose this one** if you only use Discord on one computer, want the team set up from a single file, want a ready-made protocol for planning before building, or have run into the three problems above.
+| Area | discord-ai-team |
+| --- | --- |
+| Scope | Small and focused: a Discord team on a single machine |
+| Connecting Discord | One `team.toml` and three commands, with a preview and diagnostics |
+| Team rules | An added team protocol, [the trio](#the-trio): two AIs settle the plan before work starts, six-part work orders, two acceptance levels, a circuit breaker after 2 send-backs |
+| Progress card | While a command is still running, it says so |
+| Windows hooks | Child scripts are always started in UTF-8 mode |
+| Codex sub-agents | Sub-agents still running when a turn ends are kept, and the session is woken to collect their results |
+| Installers | None. The kit installs the bothouse release, and the three fixes (progress card, Windows hooks, Codex sub-agents) need a [build from source](#building-from-source) |
+| Updates | Personal upkeep, as needed |
 
 ## Coming next
 
@@ -258,5 +255,5 @@ Branches v1 to v4 are approaches tried along the way. They are kept for referenc
 
 - This repository is based on [zuiho-kai/bothouse](https://github.com/zuiho-kai/bothouse). Upstream copyright belongs to zuiho-kai and the bothouse contributors. `bridge/` also contains code from [chenhg5/cc-connect](https://github.com/chenhg5/cc-connect) (MIT). This repository would not exist without their work.
 - This repository keeps the upstream license, [Apache-2.0](LICENSE). [NOTICE](NOTICE), [LICENSING.md](LICENSING.md), [SOURCE_ORIGINS.md](SOURCE_ORIGINS.md) and [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) describe where each part comes from and how it is licensed. Those files are kept unchanged.
-- The built-in personas and avatars come from upstream, and the logos in the brand avatars are trademarks of their owners. The [persona library notes](https://github.com/wcy-wcy1/discord-ai-team/tree/v5-pure-discord-v0.1.111/deploy/personas) describe their sources and processing.
+- The built-in personas and avatars come from upstream, and the logos in the brand avatars are trademarks of their owners. The [persona library notes](https://github.com/wcy-wcy1/discord-ai-team/tree/v5-pure-discord-v0.1.111/deploy/personas) describe their sources and processing. The chibi avatars in the pictures on this page and in the team protocol also come from upstream's built-in avatars; upstream names [hunmer/aboutme-pets](https://github.com/hunmer/aboutme-pets) as the reference source.
 - This repository is not affiliated with the upstream project and does not speak for it. Report problems with the program itself to the [official repository](https://github.com/zuiho-kai/bothouse/issues). For problems with the kit or the changes made here, open an issue in this repository.

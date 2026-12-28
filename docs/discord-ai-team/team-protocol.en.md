@@ -12,23 +12,23 @@ These are the rules the author of discord-ai-team wrote for their own three-memb
 
 ## The whole flow
 
-```mermaid
-flowchart TD
-    a(["You hand over a task"]) --> b{"Lead picks a lane"}
-    b -- "small" --> e["Assignment: six-part work order"]
-    b -- "large" --> c["Lead and advisor plan together"]
-    c --> d["Final plan, recorded in plan.md"]
-    d --> e
-    e --> f["Builder: restate constraints, build, self-check"]
-    f --> g{"Advisor checks independently"}
-    g -- "pass" --> h(["Lead closes out and reports to you"])
-    g -- "sent back" --> f
-    g -- "sent back twice in a row" --> i(["Paused, your decision"])
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/discord-ai-team/flow-en-dark.svg">
+    <img src="../assets/discord-ai-team/flow-en-light.svg" width="100%" alt="Team protocol: plan first, build, someone else checks: Five steps: 1 the lead picks a lane, small jobs are assigned at once and bigger ones are planned first; 2 lead and advisor talk the plan through before work starts and write it to plan.md; 3 the builder restates your limits, builds, and self-checks before handing back; 4 the advisor checks independently, changes nothing, and either passes it or sends it back; 5 the lead wraps up and reports to you. A send-back means rework and a re-check; two in a row pause the job for you. The avatars are the three roles in the author's team: Ju (lead, Claude Code), Dragon Girl (builder, Codex) and Rainbow Cat (advisor, Gemini).">
+  </picture>
+</p>
 
-The diagram shows higher-risk work (level A). Lower-risk work (level B) is spot-checked by the lead and does not go to the advisor. See section 4.
+The diagram shows higher-risk work (level A). Lower-risk work (level B) is spot-checked by the lead and does not go to the advisor. See section 4. The avatars are the three roles in the author's team: Ju is the lead, Dragon Girl the builder and Rainbow Cat the advisor.
 
 ## Three roles
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/discord-ai-team/trio-en-dark.svg">
+    <img src="../assets/discord-ai-team/trio-en-light.svg" width="100%" alt="The trio: how three AIs work together: Three roles sit at the corners of a triangle: Ju (lead, Claude Code) coordinates, splits the work, assigns it and wraps it up; Rainbow Cat (advisor, Gemini) plans with the lead before work starts and checks the result afterwards; Dragon Girl (builder, Codex) writes code and scripts and runs builds and tests. The three sides: 1 lead and advisor plan together first, the advisor proposes and the lead answers point by point; 2 the lead hands the builder a six-part work order with your limits quoted word for word; 3 the advisor, not the builder, checks the result, changing nothing and bringing evidence, and a send-back means rework. You are in the middle: you give the lead the task and get the result from the lead. After 3 rounds stuck on a question of direction, or 2 send-backs in a row, they stop and ask you.">
+  </picture>
+</p>
 
 | Role | Responsible for | In the author's team |
 | --- | --- | --- |

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 914" width="1200" height="914" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif">
+<title id="t">Why use discord-ai-team</title>
+<desc id="d">Four reasons: one team.toml manifest and three commands set up the team; one computer is the whole setup and scheduling stays local; three everyday problems are fixed on top of bothouse v0.1.111 (build from source); no lock-in, the command and config are unchanged.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f1832"/><stop offset="1" stop-color="#131a33"/></linearGradient><linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffa262"/><stop offset="0.55" stop-color="#d98cf7"/><stop offset="1" stop-color="#9c99ff"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#05030d" flood-opacity="0.5"/></filter></defs>
+<rect x="0.75" y="0.75" width="1198.5" height="912.5" rx="28" fill="url(#bg)" stroke="#342c55" stroke-width="1.5"/>
+<path d="M62 51 Q62 62 73 62 Q62 62 62 73 Q62 62 51 62 Q62 62 62 51 Z" fill="#f79a55" fill-opacity="0.55"/>
+<path d="M90 86 Q90 92 96 92 Q90 92 90 98 Q90 92 84 92 Q90 92 90 86 Z" fill="#cf7df2" fill-opacity="0.45"/>
+<path d="M1136 57 Q1136 70 1149 70 Q1136 70 1136 83 Q1136 70 1123 70 Q1136 70 1136 57 Z" fill="#9c99ff" fill-opacity="0.5"/>
+<path d="M1100 38 Q1100 44 1106 44 Q1100 44 1100 50 Q1100 44 1094 44 Q1100 44 1100 38 Z" fill="#3fd3c0" fill-opacity="0.5"/>
+<rect x="483.5" y="38" width="233.1" height="32" rx="16" fill="#262042" stroke="#342c55" stroke-width="1.2"/>
+<text x="501.5" y="59.5" font-size="15" fill="#f4f0ff" font-weight="700">discord-ai-team</text>
+<text x="614.5" y="59.5" font-size="15" fill="#a69fc4"> · why use it</text>
+<text x="600" y="129" font-size="41" fill="#f4f0ff" font-weight="800" text-anchor="middle">One thing, done right: <tspan font-weight="800" fill="url(#hl)">an AI team on one computer</tspan></text>
+<text x="600" y="171" font-size="19" fill="#a69fc4" text-anchor="middle">No web lobby, no tunnelling, no second machine: one manifest, three commands, and the team is in place</text>
+<rect x="56" y="207" width="531" height="295" rx="22" fill="#262042" stroke="#3a3260" stroke-width="1.2" filter="url(#sh)"/>
+<circle cx="113" cy="264" r="27" fill="#46291a"/>
+<g transform="translate(98 249) scale(1.2)" fill="none" stroke="#f79a55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></g>
+<rect x="452.8" y="251" width="106.2" height="26" rx="13" fill="#46291a"/>
+<text x="505.9" y="268.9" font-size="13.5" fill="#ffb27a" font-weight="700" text-anchor="middle">3 commands</text>
+<text x="86" y="331" font-size="24" fill="#f4f0ff" font-weight="700">One manifest sets up the team</text>
+<text x="86" y="360" font-size="16" fill="#a69fc4">Who is who, which AI, which persona: all in one team.toml.</text>
+<path d="M86 376 h471" stroke="#39315c" stroke-width="1.2"/>
+<circle cx="90" cy="404.5" r="3.5" fill="#f79a55"/>
+<text x="104" y="410" font-size="16" fill="#d2cbea">Dry-run first, then apply: three commands</text>
+<circle cx="90" cy="436.5" r="3.5" fill="#f79a55"/>
+<text x="104" y="442" font-size="16" fill="#d2cbea">New computer? Run the manifest again</text>
+<circle cx="90" cy="468.5" r="3.5" fill="#f79a55"/>
+<text x="104" y="474" font-size="16" fill="#d2cbea">Built-in health check and rollback steps</text>
+<rect x="613" y="207" width="531" height="295" rx="22" fill="#262042" stroke="#3a3260" stroke-width="1.2" filter="url(#sh)"/>
+<circle cx="670" cy="264" r="27" fill="#2b2a5c"/>
+<g transform="translate(655 249) scale(1.2)" fill="none" stroke="#9c99ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9 20h6"/><path d="M12 16v4"/></g>
+<rect x="1039.7" y="251" width="76.3" height="26" rx="13" fill="#2b2a5c"/>
+<text x="1077.9" y="268.9" font-size="13.5" fill="#c2c0ff" font-weight="700" text-anchor="middle">No relay</text>
+<text x="643" y="331" font-size="24" fill="#f4f0ff" font-weight="700">One computer is the whole setup</text>
+<text x="643" y="360" font-size="16" fill="#a69fc4">Discord is the entry point; the work runs on your own machine.</text>
+<path d="M643 376 h471" stroke="#39315c" stroke-width="1.2"/>
+<circle cx="647" cy="404.5" r="3.5" fill="#9c99ff"/>
+<text x="661" y="410" font-size="16" fill="#d2cbea">Scheduling stays local, with no extra relay server</text>
+<circle cx="647" cy="436.5" r="3.5" fill="#9c99ff"/>
+<text x="661" y="442" font-size="16" fill="#d2cbea">Uses the AI subscriptions you already pay for</text>
+<circle cx="647" cy="468.5" r="3.5" fill="#9c99ff"/>
+<text x="661" y="474" font-size="16" fill="#d2cbea">More machines: one copy each, same Discord server</text>
+<rect x="56" y="528" width="531" height="320" rx="22" fill="#262042" stroke="#3a3260" stroke-width="1.2" filter="url(#sh)"/>
+<circle cx="113" cy="585" r="27" fill="#3d2356"/>
+<g transform="translate(98 570) scale(1.2)" fill="none" stroke="#cf7df2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5"/><path d="M14.5 6.5 17 4"/></g>
+<rect x="421.6" y="572" width="137.4" height="26" rx="13" fill="#3d2356"/>
+<text x="490.3" y="589.9" font-size="13.5" fill="#e3adff" font-weight="700" text-anchor="middle">Build from source</text>
+<text x="86" y="652" font-size="24" fill="#f4f0ff" font-weight="700">Three daily annoyances fixed</text>
+<text x="86" y="681" font-size="16" fill="#a69fc4">Based on bothouse v0.1.111, with three everyday problems</text>
+<text x="86" y="706" font-size="16" fill="#a69fc4">fixed.</text>
+<path d="M86 722 h471" stroke="#39315c" stroke-width="1.2"/>
+<circle cx="90" cy="750.5" r="3.5" fill="#cf7df2"/>
+<text x="104" y="756" font-size="16" fill="#d2cbea">The progress card says a command is still running</text>
+<circle cx="90" cy="782.5" r="3.5" fill="#cf7df2"/>
+<text x="104" y="788" font-size="16" fill="#d2cbea">Windows hooks always start in UTF-8</text>
+<circle cx="90" cy="814.5" r="3.5" fill="#cf7df2"/>
+<text x="104" y="820" font-size="16" fill="#d2cbea">Codex sub-agent work is no longer dropped mid-way</text>
+<rect x="613" y="528" width="531" height="320" rx="22" fill="#262042" stroke="#3a3260" stroke-width="1.2" filter="url(#sh)"/>
+<circle cx="670" cy="585" r="27" fill="#123a36"/>
+<g transform="translate(655 570) scale(1.2)" fill="none" stroke="#3fd3c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 4 11l5 5"/><path d="M4 11h10a5 5 0 0 1 0 10h-3"/></g>
+<rect x="1028.2" y="572" width="87.8" height="26" rx="13" fill="#123a36"/>
+<text x="1072.1" y="589.9" font-size="13.5" fill="#7eeadb" font-weight="700" text-anchor="middle">No lock-in</text>
+<text x="643" y="652" font-size="24" fill="#f4f0ff" font-weight="700">You can always go back</text>
+<text x="643" y="681" font-size="16" fill="#a69fc4">The command is still bothouse; config, data folder and file</text>
+<text x="643" y="706" font-size="16" fill="#a69fc4">formats are unchanged.</text>
+<path d="M643 722 h471" stroke="#39315c" stroke-width="1.2"/>
+<circle cx="647" cy="750.5" r="3.5" fill="#3fd3c0"/>
+<text x="661" y="756" font-size="16" fill="#d2cbea">The bothouse docs still apply</text>
+<circle cx="647" cy="782.5" r="3.5" fill="#3fd3c0"/>
+<text x="661" y="788" font-size="16" fill="#d2cbea">Switch back to the original any time</text>
+<circle cx="647" cy="814.5" r="3.5" fill="#3fd3c0"/>
+<text x="661" y="820" font-size="16" fill="#d2cbea">Follow upstream updates any time</text>
+<text x="56" y="884" font-size="14.5" fill="#a69fc4">discord-ai-team · an unofficial, personally maintained build based on the open-source bothouse</text>
+<text x="1144" y="884" font-size="14" fill="#7c759c" text-anchor="end" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace">github.com/wcy-wcy1/discord-ai-team</text>
+</svg>
