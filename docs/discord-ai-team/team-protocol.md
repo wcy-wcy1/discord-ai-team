@@ -132,7 +132,7 @@ manual: 对照派活单第三段逐条核
 
 ## 装进你的队伍
 
-1. 先照[套件说明](https://github.com/wcy-wcy1/discord-ai-team/blob/v5-pure-discord-v0.1.111/deploy/pure-discord/README.md)把队伍装好。
+1. 先按 [Discord 接入指南](../platforms/discord.md)配好机器人，在频道里 @ 它们确认能收到回复。
 2. 把下面「可以直接粘贴的规则」贴进**主脑**的规则文件，把 `<主脑>`、`<执行>`、`<参谋>` 换成你队伍里的名字。规则文件在各个角色自己的目录里：Claude Code 读 `CLAUDE.md`，Codex 读 `AGENTS.md`，Gemini CLI 读 `GEMINI.md`。贴在人设正文后面；带 `<!-- conest:… -->` 标记的段落由 bothouse 维护，不要改。
 3. 在执行和参谋的规则文件里各留几句最要紧的：执行要先回执并复述硬约束；参谋验收只验不改，结论只有通过或打回。
 4. 各角色下次开新会话时生效。

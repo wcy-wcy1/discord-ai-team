@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/based%20on-bothouse%20v0.1.111-6d5cf0?style=flat-square" alt="based on bothouse v0.1.111">
+  <img src="https://img.shields.io/badge/based%20on-bothouse%20v0.1.89-6d5cf0?style=flat-square" alt="based on bothouse v0.1.89">
   <img src="https://img.shields.io/badge/entry-Discord-2aa198?style=flat-square" alt="entry: Discord">
   <img src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS-3b4252?style=flat-square" alt="runs on Windows and macOS">
   <img src="https://img.shields.io/badge/license-Apache--2.0-4a7c59?style=flat-square" alt="license: Apache-2.0">
@@ -22,8 +22,8 @@
   <a href="#why-use-it">Why use it</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#three-steps-to-start">Three steps to start</a> ·
-  <a href="#what-this-build-changes">What it changes</a> ·
-  <a href="#coming-next">Coming next</a>
+  <a href="#public-archive">Public archive</a> ·
+  <a href="#building-from-source">Build from source</a>
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@ Turn Claude Code, Codex and Gemini CLI into three teammates living in one Discor
 
 > This is an unofficial personal build maintained by [wcy-wcy1](https://github.com/wcy-wcy1), refined on top of the open-source project [bothouse](https://github.com/zuiho-kai/bothouse). For the official version, go to [zuiho-kai/bothouse](https://github.com/zuiho-kai/bothouse).
 >
-> The code in use is on the [`v5-pure-discord-v0.1.111`](https://github.com/wcy-wcy1/discord-ai-team/tree/v5-pure-discord-v0.1.111) branch. `main` is an early archive.
+> **Public archive.** `main` is the only public branch. It contains the bothouse v0.1.89 source, our team protocol and Windows deployment notes. Start with the [Discord setup guide](#three-steps-to-start) or [build this snapshot](#building-from-source).
 
 ## The trio
 
@@ -82,24 +82,9 @@ The full protocol, with rules ready to paste, is in the [team protocol document]
 
 ## Why use it
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/discord-ai-team/why-en-dark.svg">
-    <img src="docs/assets/discord-ai-team/why-en-light.svg" width="100%" alt="Why use discord-ai-team: Four reasons: one team.toml manifest and three commands set up the team; one computer is the whole setup and scheduling stays local; three everyday problems are fixed on top of bothouse v0.1.111 (build from source); no lock-in, the command and config are unchanged.">
-  </picture>
-</p>
-
-The four points in words: one `team.toml` and three commands set up the whole team; scheduling stays on your machine with no extra relay server; three everyday problems are fixed on top of bothouse v0.1.111 (you need to [build from source](#building-from-source) to get them); and the command, configuration and data directory are unchanged, so you can go back to the original at any time.
-
-There is more:
-
-- **It hears you while it is busy.** A message sent while a bot is working is not lost. Claude Code takes it straight into the current turn, and the other members handle it next. To stop a bot, mention it and say “暂停” (pause).
-- **Adding a machine is easy.** Run one copy on each computer and join the same Discord server. That is one team, and the computers do not need to reach each other.
-- **It can decide who should answer.** In `smart` mode, messages that name nobody go to a small local model that picks who replies, through MLX on Apple Silicon or Ollama elsewhere. Routing costs no API fees.
-- **12 ready-made personas with avatars.** Put an ID in the manifest and the role is ready, or bring your own prompt and avatar.
-- **Codex stays out of your way.** The bots' Codex uses its own configuration directory, separate from the Codex sessions on your desktop.
-- **Preview, diagnostics and rollback are built in.** `apply --dry-run` checks tokens and permissions first, `doctor` checks the proxy, routing and model endpoint, and the guide has rollback steps for when something goes wrong.
-- **Used on Windows every day.** The author's own team runs on Windows daily, which is where the fixes above come from.
+- **Start with one role.** Try one message with a computer, a Discord server you manage and a CLI you have signed in to.
+- **Share one CLI across the team.** Three roles can [use the same CLI](docs/single-cli-team.en.md) while keeping separate conversations and personas. Each role needs its own Discord bot.
+- **Give each role a clear job.** Copy the [team rules](docs/discord-ai-team/team-protocol.en.md#rules-ready-to-paste) and substitute your own role names. The builder does the work and the advisor checks it independently.
 
 ## How it works
 
@@ -118,142 +103,48 @@ The program itself is bothouse, so the capabilities and usage described in the o
 
 ## Three steps to start
 
-Have three things ready: Python 3.11 or later; the command-line tools you plan to use, installed and signed in (Claude Code, Codex, Gemini CLI); and one Discord application and bot per role, created in the Discord Developer Portal with Message Content Intent and Server Members Intent turned on. Keep each bot's token.
+**1. Install and open bothouse**
 
-**Step 1: get the code**
+Sign in to a local CLI such as Claude Code, Codex or Gemini CLI. To try the upstream app, download a build for your system from [bothouse releases](https://github.com/zuiho-kai/bothouse/releases) and follow the [installation guide](docs/GETTING_STARTED.md) (in Chinese). The interface may differ from this snapshot. To run the code on `main`, [build from source](#building-from-source) first.
 
-```sh
-git clone --depth 1 -b v5-pure-discord-v0.1.111 https://github.com/wcy-wcy1/discord-ai-team.git
-cd discord-ai-team
-```
+**2. Connect Discord**
 
-**Step 2: write the manifest**
+Create one bot per role in the [Discord Developer Portal](https://discord.com/developers/applications) and enable **Message Content Intent** for each bot. On first launch, select Discord in the local setup wizard. Enter each bot's token, choose a server and channel, and assign a CLI to each role. If you already have a configuration, open Projects in the dashboard and choose Add project.
 
-On Windows, run this in PowerShell. The macOS commands are in the collapsed block below.
+Bots can run commands on your computer. For personal use, restrict `allow_from` to your own Discord user ID. Enter tokens only in the local wizard. Keep them out of chat and version control.
 
-```powershell
-.\deploy\pure-discord\windows\Install-PureDiscord.ps1
-python .\deploy\pure-discord\setup_discord.py init-manifest
-$team = Join-Path $HOME '.bothouse\pure-discord\team.toml'
-notepad $team
-```
+**3. Invite the bots and test a mention**
 
-The whole team is one file like this:
+Save the settings, follow the wizard's invitations to add each bot to your server, then restart bothouse when prompted. Mention one bot in the channel and ask “What is your role?” Once it replies, use the [team protocol](docs/discord-ai-team/team-protocol.en.md) to assign the three roles.
 
-```toml
-[discord]
-guild_id   = "<your server ID>"
-allow_from = "<your Discord user ID>"   # take instructions from you only
+If a bot stays silent, check its permissions, owner and invitation in the [Discord guide](docs/platforms/discord.md). The [wizard walkthrough](docs/connect-discord-feishu.md) covers routing for multiple roles. Both guides are in Chinese.
 
-[gate]
-enabled = true
-mode    = "addressed"                    # set "smart" to let a local model route unaddressed messages
+## Public archive
 
-[[roles]]
-project    = "ju"
-name       = "橘"
-agent_type = "claudecode"
-persona    = "ju"
-token_env  = "DISCORD_JU_TOKEN"
-
-[[roles]]
-project            = "longniang"
-name               = "龙娘"
-agent_type         = "codex"
-persona            = "longniang"
-codex_home_isolate = true
-token_env          = "DISCORD_LONGNIANG_TOKEN"
-```
-
-**Step 3: apply it, then mention a bot**
-
-```powershell
-python .\deploy\pure-discord\setup_discord.py apply $team --dry-run   # preview first
-python .\deploy\pure-discord\setup_discord.py apply $team             # then apply; it prints invite links
-```
-
-Open the invite links to add the bots to your server, then run `apply` once more. The Codex role in the sample has to sign in once with its own configuration directory; the kit guide has the command. Finally run `bothouse daemon install` to start the background service, and mention a bot in Discord.
-
-<details>
-<summary><b>Commands for macOS</b></summary>
-
-```bash
-bash deploy/pure-discord/mac/install-bothouse-mac.sh
-export PATH="$HOME/.local/bin:$PATH"
-python3 deploy/pure-discord/setup_discord.py init-manifest
-team="$HOME/.bothouse/pure-discord/team.toml"    # open it first and fill in the server ID and each bot's token
-python3 deploy/pure-discord/setup_discord.py apply "$team" --dry-run
-python3 deploy/pure-discord/setup_discord.py apply "$team"
-```
-
-The invite, sign-in and start steps are the same as on Windows.
-
-</details>
-
-The [kit guide](https://github.com/wcy-wcy1/discord-ai-team/blob/v5-pure-discord-v0.1.111/deploy/pure-discord/README.md) (in Chinese) has the full steps, including smart mode, diagnostics and rollback.
-
-## What this build changes
-
-It starts from bothouse v0.1.111 and works on one setup only, a Discord team on a single computer:
-
-| Area | discord-ai-team |
+| Goal | Start here |
 | --- | --- |
-| Scope | Small and focused: a Discord team on a single machine |
-| Connecting Discord | One `team.toml` and three commands, with a preview and diagnostics |
-| Team rules | An added team protocol, [the trio](#the-trio): two AIs settle the plan before work starts, six-part work orders, two acceptance levels, a circuit breaker after 2 send-backs |
-| Progress card | While a command is still running, it says so |
-| Windows hooks | Child scripts are always started in UTF-8 mode |
-| Codex sub-agents | Sub-agents still running when a turn ends are kept, and the session is woken to collect their results |
-| Installers | None. The kit installs the bothouse release, and the three fixes (progress card, Windows hooks, Codex sub-agents) need a [build from source](#building-from-source) |
-| Updates | Personal upkeep, as needed |
-
-## Coming next
-
-These are in development and under review as draft pull requests ([#1](https://github.com/wcy-wcy1/discord-ai-team/pull/1), [#2](https://github.com/wcy-wcy1/discord-ai-team/pull/2), [#3](https://github.com/wcy-wcy1/discord-ai-team/pull/3)). They count as available only after they are merged:
-
-- **Receipts for dispatched work.** Who took it, whether it has started and whether it is done, all on the original card.
-- **No messages lost on reconnect.** After a start or a reconnect, missed messages are collected and de-duplicated.
-- **Session handoff.** A new session starts with the goal, the constraints and the to-do list, so you do not have to explain again.
-- **Team health check.** One direct message shows the health of the whole team, and you can look up what happened to a given message.
-- **Where each turn spends its time.** Queueing, startup, first output, tools, approvals and sending are all timed.
-- **Steadier startup.** The proxy is probed before login, and gateway status is shown separately from model status.
-- **Upgrades with verification and rollback**, plus queueing while busy and approval buttons.
+| Set up a Discord team on one computer | [Discord guide](docs/platforms/discord.md) (Chinese) |
+| Plan, assign and review work across three roles | [Team protocol](docs/discord-ai-team/team-protocol.en.md) |
+| Explore the earlier two-computer Windows lobby | [Deployment notes](deploy/windows-team/README.md) (Chinese) |
+| Read or build the public source | [Bridge](bridge/) · [Dashboard build guide](docs/dashboard-source-build.md) |
 
 ## Building from source
 
-The three program fixes are included only if you build the program yourself. It lives in `bridge/` and is written in Go. You need Go (see `bridge/go.mod` for the version), Node.js and pnpm.
+Use a Unix-like shell with Git, Go 1.25 or later, Node.js, pnpm 10 and Make. On Windows, WSL can build the Linux version. For the upstream Windows binary, see the [installation guide](docs/GETTING_STARTED.md) (Chinese).
 
 ```sh
-cd bridge
-make build VERSION=v0.1.111    # builds the dashboard and the bundled packages, then compiles bothouse
-./bothouse --version
+git clone --depth 1 --branch main https://github.com/wcy-wcy1/discord-ai-team.git
+cd discord-ai-team/bridge
+make build
+./bothouse web --check
+./bothouse
 ```
 
-The version normally comes from the git tag. A shallow clone has no tags, so pass `VERSION`, or the build reports `dev`. Where `make` is not available, such as on Windows, run the steps of the `build` target in `bridge/Makefile` by hand. [`docs/dashboard-source-build.md`](https://github.com/wcy-wcy1/discord-ai-team/blob/v5-pure-discord-v0.1.111/docs/dashboard-source-build.md) covers the dashboard build.
-
-## Branches
-
-<details>
-<summary><b>What each branch is for</b></summary>
-
-| Branch | Baseline | Contents |
-| --- | --- | --- |
-| [`v5-pure-discord-v0.1.111`](https://github.com/wcy-wcy1/discord-ai-team/tree/v5-pure-discord-v0.1.111) | official v0.1.111 | **In use.** The Discord-only kit, the persona library and the three program fixes. |
-| `opt/batch1`, `opt/batch2`, `opt/batch3` | the row above | Three batches of improvements in development, draft pull requests #1 to #3. |
-| `v5-pure-discord` | official v0.1.89 | The first version of the Discord-only kit. |
-| `v4-t3-desk-panel` | official v0.1.89 | Earlier two-host setup: pixel desk panel, dashboard proxy, dispatch mode controls, two-host smart routing. |
-| `v3-tailscale-lobby` | official v0.1.89 | Earlier two-host setup: a Windows lobby reached directly over Tailscale. |
-| `v2-discord-relay` | official v0.1.89 | Earlier two-host setup: a Discord relay added to the Windows lobby. |
-| `v1-ssh-lobby` | official v0.1.89 | Earlier two-host setup: a Windows lobby reached through an SSH tunnel. |
-| `main` | official v0.1.89 | Archive. Official v0.1.89 plus deployment notes for the two-host Windows lobby (`deploy/windows-team/`). |
-
-Branches v1 to v4 are approaches tried along the way. They are kept for reference and are no longer updated.
-
-</details>
+`make build` builds the dashboard and bundled components before compiling bothouse. The `web --check` command verifies that the dashboard is embedded. With no release tags in this archive, the default version string is `dev`. On first launch, [connect Discord](docs/platforms/discord.md).
 
 ## Origin and license
 
 - This repository is based on [zuiho-kai/bothouse](https://github.com/zuiho-kai/bothouse). Upstream copyright belongs to zuiho-kai and the bothouse contributors. `bridge/` also contains code from [chenhg5/cc-connect](https://github.com/chenhg5/cc-connect) (MIT). This repository would not exist without their work.
 - This repository keeps the upstream license, [Apache-2.0](LICENSE). [NOTICE](NOTICE), [LICENSING.md](LICENSING.md), [SOURCE_ORIGINS.md](SOURCE_ORIGINS.md) and [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) describe where each part comes from and how it is licensed. Those files are kept unchanged.
-- The built-in personas and avatars come from upstream, and the logos in the brand avatars are trademarks of their owners. The [persona library notes](https://github.com/wcy-wcy1/discord-ai-team/tree/v5-pure-discord-v0.1.111/deploy/personas) describe their sources and processing. The chibi avatars in the pictures on this page and in the team protocol also come from upstream's built-in avatars; upstream names [hunmer/aboutme-pets](https://github.com/hunmer/aboutme-pets) as the reference source.
-- This repository is not affiliated with the upstream project and does not speak for it. Report problems with the program itself to the [official repository](https://github.com/zuiho-kai/bothouse/issues). For problems with the kit or the changes made here, open an issue in this repository.
+- The built-in personas and avatars come from upstream, and the logos in the brand avatars are trademarks of their owners. The chibi avatars in the pictures on this page and in the team protocol also come from upstream's built-in avatars; upstream names [hunmer/aboutme-pets](https://github.com/hunmer/aboutme-pets) as the reference source.
+- This repository is not affiliated with the upstream project and does not speak for it. Report problems with the program itself to the [official repository](https://github.com/zuiho-kai/bothouse/issues). For problems with the documentation or changes made here, open an issue in this repository.

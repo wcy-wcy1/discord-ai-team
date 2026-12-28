@@ -134,7 +134,7 @@ They were not designed up front. They grew out of rework. In the first 9 days, r
 
 ## Adding it to your team
 
-1. Set the team up first, following the [kit guide](https://github.com/wcy-wcy1/discord-ai-team/blob/v5-pure-discord-v0.1.111/deploy/pure-discord/README.md) (in Chinese).
+1. Connect your bots and test a mention using the [Discord setup guide](../platforms/discord.md) (in Chinese).
 2. Paste the rules below into the **lead's** rule file, and replace `<lead>`, `<builder>` and `<advisor>` with the names in your team. Each role has its rule file in its own directory: Claude Code reads `CLAUDE.md`, Codex reads `AGENTS.md`, and Gemini CLI reads `GEMINI.md`. Put the rules after the persona text. Sections marked with `<!-- conest:… -->` are maintained by bothouse and should be left alone.
 3. Leave the few most important lines in the builder's and the advisor's rule files: the builder acknowledges first and restates the hard constraints, and the advisor only checks, with "pass" or "sent back" as the only conclusions.
 4. The rules take effect the next time each role starts a new session.

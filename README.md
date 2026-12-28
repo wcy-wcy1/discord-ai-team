@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/%E5%9F%BA%E4%BA%8E-bothouse%20v0.1.111-6d5cf0?style=flat-square" alt="基于 bothouse v0.1.111">
+  <img src="https://img.shields.io/badge/%E5%9F%BA%E4%BA%8E-bothouse%20v0.1.89-6d5cf0?style=flat-square" alt="基于 bothouse v0.1.89">
   <img src="https://img.shields.io/badge/%E5%85%A5%E5%8F%A3-Discord-2aa198?style=flat-square" alt="入口：Discord">
   <img src="https://img.shields.io/badge/%E7%B3%BB%E7%BB%9F-Windows%20%C2%B7%20macOS-3b4252?style=flat-square" alt="系统：Windows、macOS">
   <img src="https://img.shields.io/badge/license-Apache--2.0-4a7c59?style=flat-square" alt="许可：Apache-2.0">
@@ -22,8 +22,8 @@
   <a href="#为什么用它">为什么用它</a> ·
   <a href="#它怎么运作">它怎么运作</a> ·
   <a href="#三步上手">三步上手</a> ·
-  <a href="#这个版本改了什么">改了什么</a> ·
-  <a href="#接下来">接下来</a>
+  <a href="#公开版有哪些内容">公开版内容</a> ·
+  <a href="#从源码编译">从源码编译</a>
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 
 > 这是 [wcy-wcy1](https://github.com/wcy-wcy1) 个人维护的非官方版本，在开源项目 [bothouse](https://github.com/zuiho-kai/bothouse) 的基础上打磨而来。官方版本请到 [zuiho-kai/bothouse](https://github.com/zuiho-kai/bothouse)。
 >
-> 当前在用的代码在 [`v5-pure-discord-v0.1.111`](https://github.com/wcy-wcy1/discord-ai-team/tree/v5-pure-discord-v0.1.111) 分支，`main` 是早期存档。
+> **公开存档** · 本仓库只公开 `main`，包含基于 bothouse v0.1.89 的源码、铁三角协作规程和 Windows 部署说明。想组队可以从[三步上手](#三步上手)开始，想运行这个存档版本请看[从源码编译](#从源码编译)。
 
 ## 铁三角
 
@@ -82,24 +82,9 @@
 
 ## 为什么用它
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/discord-ai-team/why-zh-dark.svg">
-    <img src="docs/assets/discord-ai-team/why-zh-light.svg" width="100%" alt="为什么用 discord-ai-team：四个理由：一份 team.toml 清单加三条命令配好整队；一台电脑就是全部，调度只在本机；基于 bothouse v0.1.111 修了三处日常使用的问题（需从源码编译）；不锁定，命令和配置都没改，随时回得去。">
-  </picture>
-</p>
-
-图里的四点，用文字再说一遍：一份 `team.toml` 加三条命令配好整队；调度只在本机，不经过额外的中转服务器；在 bothouse v0.1.111 的基础上修了三处影响日常使用的问题（要[从源码编译](#从源码编译)才用得上）；命令、配置、数据目录都没改，随时能换回原版。
-
-还有这些：
-
-- **忙的时候也听得见。** 它干活途中你再发消息不会丢：Claude Code 会把这句话直接插进当前这一轮，其他成员排在后面接着处理。想叫停，@ 它说一声“暂停”。
-- **想加机器也简单。** 每台电脑各跑一份，进同一个 Discord 服务器就是一支队伍，电脑之间不需要互相连通。
-- **会自己判断该谁回。** 开启 `smart` 模式后，没点名的消息交给本机的小模型分流。Apple Silicon 用 MLX，其他机器用 Ollama，分流不花 API 费用。
-- **12 个现成人设和头像。** 清单里填一个 ID 就上岗，也可以换成你自己写的人设和头像。
-- **Codex 互不打扰。** 机器人用的 Codex 有独立的配置目录，和你桌面上自己在用的 Codex 会话分开。
-- **自带预演、体检和回滚。** `apply --dry-run` 先验 Token 和权限，`doctor` 查代理、路由和模型端点，出了问题有现成的回滚步骤。
-- **在 Windows 上天天实战。** 作者自己的队伍每天跑在 Windows 上，上面那些修复就是这么磨出来的。
+- **先从一个角色试起。** 有一台电脑、一个能管理的 Discord 服务器和一个已登录的命令行工具，就能先跑通一条消息。
+- **一套工具也能组队。** 三个角色可以[共用同一套 CLI](docs/single-cli-team.md)，各自保留会话和人设。每个角色需要自己的 Discord 机器人。
+- **分工写得清楚。** [协作规程](docs/discord-ai-team/team-protocol.md#可以直接粘贴的规则)里有现成的规则，改掉角色名就能用。执行负责交付，参谋独立验收。
 
 ## 它怎么运作
 
@@ -118,142 +103,48 @@
 
 ## 三步上手
 
-先备好三样东西：Python 3.11 或更新版本；要用的命令行工具已经装好并登录（Claude Code、Codex、Gemini CLI，用哪个装哪个）；在 Discord Developer Portal 给每个角色建一个应用和 Bot，打开 Message Content Intent 和 Server Members Intent，记下各自的 Token。
+**1. 安装并打开 bothouse**
 
-**第 1 步：取代码**
+先在本机登录一个 CLI，例如 Claude Code、Codex 或 Gemini CLI。想直接体验，可以从 [bothouse 官方发布页](https://github.com/zuiho-kai/bothouse/releases) 下载适合自己系统的版本，按[安装指南](docs/GETTING_STARTED.md)启动。上游发布版的界面可能与本存档不同。要运行公开 `main` 的代码，请先[从源码编译](#从源码编译)。
 
-```sh
-git clone --depth 1 -b v5-pure-discord-v0.1.111 https://github.com/wcy-wcy1/discord-ai-team.git
-cd discord-ai-team
-```
+**2. 接入 Discord**
 
-**第 2 步：写清单**
+在 [Discord 开发者后台](https://discord.com/developers/applications) 为每个角色创建一个机器人，打开 **Message Content Intent**。首次启动时，在本机向导中选择 Discord，填入各自的 Token，选好服务器、频道和对应的 CLI。已有配置时，可在管理面板的「项目」页选择「添加项目」。
 
-Windows 在 PowerShell 里运行，macOS 的命令见下面的折叠块。
+机器人可以在本机执行命令。个人使用时，请在「谁能指挥这些机器人」里填自己的 Discord 用户 ID。Token 只填在本机向导里，请勿发到频道或提交到仓库。
 
-```powershell
-.\deploy\pure-discord\windows\Install-PureDiscord.ps1
-python .\deploy\pure-discord\setup_discord.py init-manifest
-$team = Join-Path $HOME '.bothouse\pure-discord\team.toml'
-notepad $team
-```
+**3. 邀请机器人并验证**
 
-整支队伍就是这么一份文件：
+保存配置，按向导提示逐个邀请机器人加入服务器，选择「重启生效」。在频道里 @ 一个机器人，问它「你现在负责什么？」。收到回复后，再按[协作规程](docs/discord-ai-team/team-protocol.md)分配三个角色。
 
-```toml
-[discord]
-guild_id   = "<你的服务器 ID>"
-allow_from = "<你的 Discord 用户 ID>"   # 只听你一个人的指令
+没有收到回复时，请按 [Discord 接入指南](docs/platforms/discord.md)检查权限、所有者和邀请状态。多个角色的分流设置见[向导详解](docs/connect-discord-feishu.md)。
 
-[gate]
-enabled = true
-mode    = "addressed"                    # 换成 "smart"，没点名的消息由本机小模型分流
+## 公开版有哪些内容
 
-[[roles]]
-project    = "ju"
-name       = "橘"
-agent_type = "claudecode"
-persona    = "ju"
-token_env  = "DISCORD_JU_TOKEN"
-
-[[roles]]
-project            = "longniang"
-name               = "龙娘"
-agent_type         = "codex"
-persona            = "longniang"
-codex_home_isolate = true
-token_env          = "DISCORD_LONGNIANG_TOKEN"
-```
-
-**第 3 步：应用，然后 @ 它**
-
-```powershell
-python .\deploy\pure-discord\setup_discord.py apply $team --dry-run   # 先预演
-python .\deploy\pure-discord\setup_discord.py apply $team             # 再应用，会给出邀请链接
-```
-
-打开邀请链接把机器人加进服务器，再运行一次 `apply`。示例里的 Codex 角色要先用它自己的配置目录登录一次，命令见套件说明。最后运行 `bothouse daemon install` 启动后台服务，到 Discord 里 @ 它发第一条消息。
-
-<details>
-<summary><b>macOS 的命令</b></summary>
-
-```bash
-bash deploy/pure-discord/mac/install-bothouse-mac.sh
-export PATH="$HOME/.local/bin:$PATH"
-python3 deploy/pure-discord/setup_discord.py init-manifest
-team="$HOME/.bothouse/pure-discord/team.toml"    # 先打开它，填服务器 ID 和每个机器人的 Token
-python3 deploy/pure-discord/setup_discord.py apply "$team" --dry-run
-python3 deploy/pure-discord/setup_discord.py apply "$team"
-```
-
-后面的邀请、登录和启动步骤与 Windows 相同。
-
-</details>
-
-完整步骤见[套件说明](https://github.com/wcy-wcy1/discord-ai-team/blob/v5-pure-discord-v0.1.111/deploy/pure-discord/README.md)：smart 模式怎么开、出了问题怎么诊断、怎么回滚，都在里面。
-
-## 这个版本改了什么
-
-在 bothouse v0.1.111 的基础上，只围绕「一台电脑上的 Discord 小队」这一种用法动手：
-
-| 方面 | discord-ai-team |
+| 想做什么 | 从这里开始 |
 | --- | --- |
-| 定位 | 小而专：只做 Discord 单机小队 |
-| 接入 Discord | 一份 `team.toml` 加三条命令，可预演、可体检 |
-| 协作规矩 | 多一套[铁三角](#铁三角)协作规程：开工前两个 AI 先商量方案，六段派活单，验收分两级，打回 2 轮熔断 |
-| 进度卡 | 命令还没跑完时，如实显示“命令还在跑” |
-| Windows 钩子 | 子脚本统一以 UTF-8 启动 |
-| Codex 子智能体 | 一轮结束时还在跑的子智能体进程保留，做完再叫醒会话收结果 |
-| 安装包 | 没有。套件装的是 bothouse 的发布版，进度卡、Windows 钩子、Codex 子智能体这三处修复要[从源码编译](#从源码编译) |
-| 更新 | 个人维护，按需跟进 |
-
-## 接下来
-
-下面这些正在开发，已经进入审查（草稿合并请求 [#1](https://github.com/wcy-wcy1/discord-ai-team/pull/1)、[#2](https://github.com/wcy-wcy1/discord-ai-team/pull/2)、[#3](https://github.com/wcy-wcy1/discord-ai-team/pull/3)），合并之后才算可用：
-
-- **派单有回执。** 谁接了、开工没有、做完没有，在原来那张卡片上一目了然。
-- **重连不丢消息。** 启动和断线重连之后，自动补收错过的消息并去重。
-- **会话交接。** 换新会话时带上目标、约束和待办，不用重新交代。
-- **团队体检。** 私信一句就能看全队的健康状况，还能查某条消息后来是怎么处理的。
-- **每一轮花在哪。** 排队、启动、首次输出、工具、审批、发送，各用了多久都记下来。
-- **启动更稳。** 登录前先探测代理，网关状态和模型状态分开显示。
-- **升级带校验和回滚**，以及忙时排队和审批按钮。
+| 配置单机 Discord 小队 | [Discord 接入指南](docs/platforms/discord.md) |
+| 让三个角色共同规划、分工、验收 | [铁三角协作规程](docs/discord-ai-team/team-protocol.md) |
+| 查看早期的 Windows 双机大厅方案 | [双机部署说明](deploy/windows-team/README.md) |
+| 阅读或编译公开源码 | [桥接程序](bridge/) · [面板构建说明](docs/dashboard-source-build.md) |
 
 ## 从源码编译
 
-想用上对程序本身的三处修复，需要自己编译。程序本体在 `bridge/`，用 Go 写成，需要 Go（版本见 `bridge/go.mod`）、Node.js 和 pnpm。
+以下命令适用于有 Git、Go 1.25 或更高版本、Node.js、pnpm 10 和 Make 的类 Unix 环境。Windows 用户可以在 WSL 中构建 Linux 版本。需要原生 Windows 安装包时，请参阅[安装指南](docs/GETTING_STARTED.md)。
 
 ```sh
-cd bridge
-make build VERSION=v0.1.111    # 先生成管理面板和随附的包，再编译出 bothouse
-./bothouse --version
+git clone --depth 1 --branch main https://github.com/wcy-wcy1/discord-ai-team.git
+cd discord-ai-team/bridge
+make build
+./bothouse web --check
+./bothouse
 ```
 
-版本号默认取自 git 标签。只取一层的克隆没有标签，所以要用 `VERSION` 指定，否则会显示成 `dev`。没有 `make` 的环境（比如 Windows）可以照 `bridge/Makefile` 里 `build` 目标的几步手动执行，面板的构建细节见 [`docs/dashboard-source-build.md`](https://github.com/wcy-wcy1/discord-ai-team/blob/v5-pure-discord-v0.1.111/docs/dashboard-source-build.md)。
-
-## 分支
-
-<details>
-<summary><b>各分支是干什么的</b></summary>
-
-| 分支 | 基线 | 内容 |
-| --- | --- | --- |
-| [`v5-pure-discord-v0.1.111`](https://github.com/wcy-wcy1/discord-ai-team/tree/v5-pure-discord-v0.1.111) | 官方 v0.1.111 | **当前在用。** 纯 Discord 套件、角色库和三处程序修复。 |
-| `opt/batch1`、`opt/batch2`、`opt/batch3` | 上一行 | 开发中的三批优化，对应草稿合并请求 #1 到 #3。 |
-| `v5-pure-discord` | 官方 v0.1.89 | 纯 Discord 套件的第一版。 |
-| `v4-t3-desk-panel` | 官方 v0.1.89 | 早期的双机方案：像素工位面板、管理面板代理、派单模式开关、双机智能路由。 |
-| `v3-tailscale-lobby` | 官方 v0.1.89 | 早期的双机方案：用 Tailscale 直连的 Windows 大厅。 |
-| `v2-discord-relay` | 官方 v0.1.89 | 早期的双机方案：给 Windows 大厅加上 Discord 中继。 |
-| `v1-ssh-lobby` | 官方 v0.1.89 | 早期的双机方案：用 SSH 隧道连接的 Windows 大厅。 |
-| `main` | 官方 v0.1.89 | 存档。官方 v0.1.89 加上双机 Windows 大厅的部署说明（`deploy/windows-team/`）。 |
-
-v1 到 v4 是一路试过来的方案，留着备查，不再更新。
-
-</details>
+`make build` 会先构建管理面板和随附组件。`web --check` 用于确认面板已嵌入。这个存档没有发布标签，默认构建的版本号显示为 `dev`。首次运行后，继续[接入 Discord](docs/platforms/discord.md)。
 
 ## 来源与许可
 
 - 本仓库基于 [zuiho-kai/bothouse](https://github.com/zuiho-kai/bothouse) 修改，上游版权归 zuiho-kai 和 bothouse 贡献者所有。`bridge/` 里还包含来自 [chenhg5/cc-connect](https://github.com/chenhg5/cc-connect) 的代码（MIT）。没有他们的工作就没有这个仓库。
 - 本仓库沿用上游的许可：[Apache-2.0](LICENSE)。各部分的来源和许可边界见 [NOTICE](NOTICE)、[LICENSING.md](LICENSING.md)、[SOURCE_ORIGINS.md](SOURCE_ORIGINS.md) 和 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md)，这些文件原样保留。
-- 内置角色的人设和头像来自上游，品牌徽标头像里的标志是各自所有者的商标。来源和处理方式见[角色库里的说明](https://github.com/wcy-wcy1/discord-ai-team/tree/v5-pure-discord-v0.1.111/deploy/personas)。 这一页和协作规程图片里的 Q 版头像同样来自上游的内置头像，上游注明的参考来源是 [hunmer/aboutme-pets](https://github.com/hunmer/aboutme-pets)。
-- 本仓库与上游项目没有隶属关系，也不代表上游。程序本体的问题请到[官方仓库](https://github.com/zuiho-kai/bothouse/issues)反馈；套件或这里的改动有问题，在本仓库提 Issue。
+- 内置角色的人设和头像来自上游，品牌徽标头像里的标志是各自所有者的商标。这一页和协作规程图片里的 Q 版头像同样来自上游的内置头像，上游注明的参考来源是 [hunmer/aboutme-pets](https://github.com/hunmer/aboutme-pets)。
+- 本仓库与上游项目没有隶属关系，也不代表上游。程序本体的问题请到[官方仓库](https://github.com/zuiho-kai/bothouse/issues)反馈；本仓库的文档或改动有问题，请在这里提 Issue。
