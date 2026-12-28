@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="t d">
+  <title id="t">discord-ai-team</title>
+  <desc id="d">One computer, one Discord server, an AI team on call. On the right, a channel conversation: you mention Codex, it starts working on this computer, and Claude Code reviews the result.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#141a3a"/>
+      <stop offset="1" stop-color="#231a4d"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="1280" height="420" rx="28"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1280" height="420" fill="url(#bg)"/>
+    <circle cx="150" cy="430" r="330" fill="url(#glowA)"/>
+    <circle cx="1130" cy="20" r="380" fill="url(#glowB)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="419" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <!-- left: name and promise -->
+  <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif">
+    <rect x="72" y="66" width="344" height="32" rx="16" fill="#5eead4" fill-opacity="0.12" stroke="#5eead4" stroke-opacity="0.45"/>
+    <text x="244" y="88" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="2.2" fill="#5eead4">DISCORD ONLY · ONE MACHINE</text>
+
+    <text x="70" y="176" font-size="70" font-weight="800" letter-spacing="-1.5" fill="#ffffff">discord-ai-team</text>
+
+    <text x="72" y="232" font-size="29" font-weight="600" fill="#dbe2ff">One computer. One Discord server.</text>
+    <text x="72" y="274" font-size="29" font-weight="600" fill="#dbe2ff">An AI team on call.</text>
+
+    <!-- member chips -->
+    <g font-size="17" font-weight="600" fill="#eef1ff">
+      <rect x="72" y="314" width="158" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/>
+      <circle cx="96" cy="335" r="7" fill="#fbbf24"/>
+      <text x="112" y="341">Claude Code</text>
+
+      <rect x="244" y="314" width="110" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/>
+      <circle cx="268" cy="335" r="7" fill="#a78bfa"/>
+      <text x="284" y="341">Codex</text>
+
+      <rect x="368" y="314" width="146" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/>
+      <circle cx="392" cy="335" r="7" fill="#5eead4"/>
+      <text x="408" y="341">Gemini CLI</text>
+    </g>
+  </g>
+
+  <!-- right: a channel conversation -->
+  <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif">
+    <rect x="744" y="52" width="472" height="316" rx="20" fill="#0a0e1f" fill-opacity="0.62" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="772" y="90" font-size="15" font-weight="700" fill="#8f9bd4"># team-channel</text>
+    <line x1="744" y1="106" x2="1216" y2="106" stroke="#ffffff" stroke-opacity="0.10"/>
+
+    <!-- message 1: you -->
+    <circle cx="790" cy="146" r="19" fill="#475069"/>
+    <text x="790" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Me</text>
+    <text x="824" y="140" font-size="15" font-weight="700" fill="#ffffff">You</text>
+    <text x="824" y="164" font-size="17" fill="#d5dbf5"><tspan fill="#a5b4fc" font-weight="700">@Codex</tspan> check last night's error log</text>
+
+    <!-- message 2: codex -->
+    <circle cx="790" cy="222" r="19" fill="#7c5cf0"/>
+    <text x="790" y="228" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">Cx</text>
+    <text x="824" y="216" font-size="15" font-weight="700" fill="#c4b5fd">Codex</text>
+    <rect x="882" y="202" width="134" height="20" rx="10" fill="#5eead4" fill-opacity="0.14"/>
+    <text x="949" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">on this computer</text>
+    <text x="824" y="240" font-size="17" fill="#d5dbf5">On it. Reading service.log…</text>
+    <rect x="824" y="254" width="300" height="6" rx="3" fill="#ffffff" fill-opacity="0.10"/>
+    <rect x="824" y="254" width="188" height="6" rx="3" fill="url(#bar)"/>
+
+    <!-- message 3: claude code -->
+    <circle cx="790" cy="312" r="19" fill="#d9912b"/>
+    <text x="790" y="318" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">Cc</text>
+    <text x="824" y="306" font-size="15" font-weight="700" fill="#fcd34d">Claude Code</text>
+    <text x="824" y="330" font-size="17" fill="#d5dbf5">I'll review it and post the result</text>
+  </g>
+</svg>
